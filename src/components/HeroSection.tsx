@@ -3,7 +3,7 @@ import { ArrowDown, Github, Linkedin, Mail, FileText } from 'lucide-react';
 const HeroSection = () => {
   const roles = [
     'AI/ML Reseacher',
-    'IEEE ICIIS 2026 Paper Presenter',
+    'IEEE Paper Presenter',
     'Full-Stack Developer',
     'TinyML Enthusiast',
   ];
