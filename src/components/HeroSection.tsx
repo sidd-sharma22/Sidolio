@@ -2,10 +2,10 @@ import { ArrowDown, Github, Linkedin, Mail, FileText } from 'lucide-react';
 
 const HeroSection = () => {
   const roles = [
-    'AI/ML Engineer',
-    'IEEE Paper',
+    'AI/ML Reseacher',
+    'IEEE ICIIS 2026 Paper Presenter',
     'Full-Stack Developer',
-    'Leader',
+    'TinyML Enthusiast',
   ];
 
   return (
@@ -23,7 +23,7 @@ const HeroSection = () => {
             </h1>
 
             <p className="hero-section__intro">
-              B.Tech Computer Science student at IIIT Kottayam &amp; AI/ML Researcher.
+              B.Tech Computer Science and Engineering student at IIIT Kottayam.
             </p>
 
             <div className="hero-section__roles" aria-label="Roles">
@@ -35,8 +35,7 @@ const HeroSection = () => {
             </div>
 
             <p className="hero-section__summary">
-              I build practical software at the intersection of applied machine learning, TinyML, and full-stack
-              engineering — focusing on efficient architectures and dependable outcomes.
+              I explore machine learning, resource-efficient AI and full-stack software development, with a focus on building practical solutions through research and engineering.
             </p>
 
             <div className="hero-section__actions">
@@ -94,7 +93,7 @@ const HeroSection = () => {
               <span className="hero-section__badge-dot" aria-hidden="true" />
               Available for internships
             </div>
-            <div className="hero-section__badge hero-section__badge--alt glass-panel">CGPA: 7.69/10</div>
+            <div className="hero-section__badge hero-section__badge--alt glass-panel">CGPA: 7.76/10</div>
           </div>
         </div>
       </div>
