@@ -60,7 +60,7 @@ const ExperienceSection = () => {
         <header className="section-header">
           <p className="section-kicker">Experience & Leadership</p>
           <h2 id="experience-title">
-            Industry & <span className="text-gradient">Leadership</span>
+            Research & <span className="text-gradient">Leadership</span>
           </h2>
           <p>Research experience, student leadership, and community involvement.</p>
         </header>
@@ -70,14 +70,29 @@ const ExperienceSection = () => {
             const timeline = exp.timeline;
             return (
               <article key={exp.role + exp.organization} className="glass-panel experience-card">
-                <div className="experience-card__header">
-                  <div className="experience-card__icon" aria-hidden="true">
+                <div className="experience-card__header" style={{ display: 'flex', alignItems: 'flex-start' }}>
+                  <div className="experience-card__icon" aria-hidden="true" style={{ flexShrink: 0 }}>
                     <exp.icon size={24} />
                   </div>
-                  <div>
-                    <h3>{exp.role}</h3>
+                  <div style={{ flex: '1 1 0%', minWidth: 0 }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        justifyContent: 'space-between',
+                        alignItems: 'baseline',
+                        gap: '0.3rem 0.75rem',
+                      }}
+                    >
+                      <h3 style={{ margin: 0, minWidth: 0 }}>{exp.role}</h3>
+                      <p
+                        className="experience-card__period"
+                        style={{ margin: '0 0 0 auto', textAlign: 'right', fontSize: '0.85rem', flexShrink: 0, maxWidth: '100%' }}
+                      >
+                        {exp.period}
+                      </p>
+                    </div>
                     <p className="experience-card__org">{exp.organization}</p>
-                    <p className="experience-card__period">{exp.period}</p>
                   </div>
                 </div>
 
