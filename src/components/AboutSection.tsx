@@ -24,7 +24,7 @@ const AboutSection = () => {
     },
   ];
 
-  const coreSkills = ['Python', 'C/C++', 'Java', 'TypeScript', 'SQL', 'PyTorch', 'NumPy', 'Pandas', 'TensorFlow', 'TinyML', 'React.js', 'PostgreSQL', 'MongoDB', 'FastAPI'];
+  const coreSkills = ['Python', 'C/C++', 'Java', 'TypeScript', 'SQL', 'NumPy', 'Pandas', 'TensorFlow', 'TinyML', 'React.js', 'PostgreSQL', 'MongoDB', 'FastAPI'];
 
   return (
     <section id="about" className="section" aria-labelledby="about-title">
