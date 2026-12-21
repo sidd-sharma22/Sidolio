@@ -19,12 +19,12 @@ const AboutSection = () => {
     },
     {
       icon: Trophy,
-      title: 'Academic & Oratory Honours',
-      description: 'Top 4% nationally in JEE Main 2024 (96.46%ile), Gold Medalist in MP Tourism Quiz, and 1st place in debate.',
+      title: 'Honors & Awards',
+      description: 'Gold medalist in MP Tourism Quiz and first-prize winner in a debate competition.',
     },
   ];
 
-  const coreSkills = ['Python', 'C/C++', 'Java', 'TypeScript', 'SQL', 'PyTorch', 'NumPy/Pandas', 'TensorFlow/Keras', 'TinyML', 'React.js', 'PostgreSQL', 'MongoDB', 'FastAPI'];
+  const coreSkills = ['Python', 'C/C++', 'Java', 'TypeScript', 'SQL', 'PyTorch', 'NumPy', 'Pandas', 'TensorFlow', 'TinyML', 'React.js', 'PostgreSQL', 'MongoDB', 'FastAPI'];
 
   return (
     <section id="about" className="section" aria-labelledby="about-title">
