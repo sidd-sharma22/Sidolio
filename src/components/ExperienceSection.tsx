@@ -19,9 +19,9 @@ const ExperienceSection = () => {
       description:
         'Lead the photography team and coordinate visual coverage of major institute events. Have guided 15+ active members across 10+ major events, mentored 8 junior recruits, and contributed to visual storytelling for campus publications.',
       timeline: [
-        { role: 'Member', period: 'Oct 2024 – Sept 2025', current: false },
-        { role: 'Sub-Lead', period: 'Sept 2025 – Aug 2026', current: false },
         { role: 'Lead', period: 'Aug 2026 – Present', current: true },
+        { role: 'Sub-Lead', period: 'Sept 2025 – Aug 2026', current: false },
+        { role: 'Member', period: 'Oct 2024 – Sept 2025', current: false },
       ],
       highlights: ['Team Leadership', 'Mentorship', 'Creative Direction', 'Event Media'],
     },
@@ -81,47 +81,60 @@ const ExperienceSection = () => {
                   </div>
                 </div>
 
-                <p>{exp.description}</p>
-
-                {timeline && (
-                  <ol
-                    aria-label="Chitrachaya role progression"
-                    style={{ listStyle: 'none', padding: 0, margin: '1rem 0' }}
+                {timeline ? (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'flex-start',
+                      gap: '1.25rem',
+                      width: '100%',
+                    }}
                   >
-                    {timeline.map((stage, index) => (
-                      <li
-                        key={stage.role}
-                        aria-current={stage.current ? 'step' : undefined}
-                        style={{ display: 'flex', alignItems: 'stretch', gap: '0.75rem' }}
-                      >
-                        <div
-                          aria-hidden="true"
-                          style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            flexShrink: 0,
-                            color: '#0F8A63',
-                          }}
+                    <ol
+                      aria-label="Chitrachaya role progression"
+                      style={{ listStyle: 'none', padding: 0, margin: 0, flex: '1 1 10.5rem', minWidth: 0 }}
+                    >
+                      {timeline.map((stage, index) => (
+                        <li
+                          key={stage.role}
+                          aria-current={stage.current ? 'step' : undefined}
+                          style={{ display: 'flex', alignItems: 'stretch', gap: '0.5rem' }}
                         >
-                          {stage.current ? (
-                            <CheckCircle2 size={18} />
-                          ) : (
-                            <Circle size={18} />
-                          )}
-                          {index < timeline.length - 1 && (
-                            <span style={{ width: 2, flex: 1, minHeight: '1.25rem', background: 'currentColor', opacity: 0.28 }} />
-                          )}
-                        </div>
-                        <div style={{ flex: 1, minWidth: 0, paddingBottom: index < timeline.length - 1 ? '0.85rem' : 0 }}>
-                          <strong>{stage.role}</strong>
-                          <p className="experience-card__period" style={{ margin: '0.2rem 0 0' }}>
-                            {stage.period}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
+                          <div
+                            aria-hidden="true"
+                            style={{
+                              display: 'flex',
+                              flexDirection: 'column',
+                              alignItems: 'center',
+                              flexShrink: 0,
+                              color: '#0F8A63',
+                            }}
+                          >
+                            {stage.current ? (
+                              <CheckCircle2 size={18} />
+                            ) : (
+                              <Circle size={18} />
+                            )}
+                            {index < timeline.length - 1 && (
+                              <span style={{ width: 2, flex: 1, minHeight: '1.25rem', background: 'currentColor', opacity: 0.28 }} />
+                            )}
+                          </div>
+                          <div style={{ flex: 1, minWidth: 0, paddingBottom: index < timeline.length - 1 ? '0.85rem' : 0 }}>
+                            <strong>{stage.role}</strong>
+                            <p className="experience-card__period" style={{ margin: '0.2rem 0 0' }}>
+                              {stage.period}
+                            </p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                    <div style={{ flex: '1.6 1 12rem', minWidth: 0 }}>
+                      <p style={{ margin: 0 }}>{exp.description}</p>
+                    </div>
+                  </div>
+                ) : (
+                  <p>{exp.description}</p>
                 )}
 
                 <div className="chip-list">
