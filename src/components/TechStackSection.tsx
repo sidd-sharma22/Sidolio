@@ -7,9 +7,9 @@ const TechStackSection = () => {
   const rawCode = `const engineer = {
   name: "Siddharth Sharma",
   institution: "IIIT Kottayam (2024–2028)",
-  focus: "AI/ML Research & Full-Stack Systems",
-  publication: "TinyML Anomaly Detection (Accepted, IEEE ICIIS 2026)",
-  cgpa: 7.69,
+  cgpa: 7.76,
+  focus: "AI/ML Research & Full-Stack Developement",
+  publication: "TinyML-Based IDS (Presented, IEEE ICIIS 2026)",
   availableFor: ["Internships", "Research Collaborations"]
 };`;
 
@@ -37,11 +37,11 @@ const TechStackSection = () => {
     },
     {
       title: 'AI/ML & Edge',
-      items: ['Machine Learning', 'Neural Networks', 'TensorFlow', 'Keras', 'scikit-learn', 'TinyML', 'Anomaly Detection'],
+      items: ['Machine Learning', 'Neural Networks', 'TensorFlow/Keras', 'scikit-learn', 'TinyML'],
     },
     {
       title: 'Data Science',
-      items: ['NumPy', 'Pandas', 'EDA', 'Data Preprocessing', 'Feature Engineering', 'Model Evaluation'],
+      items: ['NumPy', 'Pandas', 'PyTorch', 'EDA', 'Data Preprocessing', 'Feature Engineering'],
     },
     {
       title: 'Web & Backend',
@@ -126,9 +126,9 @@ const TechStackSection = () => {
                 <div><span className="token-keyword">const</span> <span className="token-variable">engineer</span> = <span className="token-punctuation">&#123;</span></div>
                 <div>  <span className="token-property">name</span>: <span className="token-string">&quot;Siddharth Sharma&quot;</span>,</div>
                 <div>  <span className="token-property">institution</span>: <span className="token-string">&quot;IIIT Kottayam (2024–2028)&quot;</span>,</div>
-                <div>  <span className="token-property">focus</span>: <span className="token-string">&quot;AI/ML Research &amp; Full-Stack Systems&quot;</span>,</div>
-                <div>  <span className="token-property">publication</span>: <span className="token-string">&quot;TinyML Anomaly Detection (Accepted, IEEE ICIIS 2026)&quot;</span>,</div>
-                <div>  <span className="token-property">cgpa</span>: <span className="token-number">7.69</span>,</div>
+                <div>  <span className="token-property">cgpa</span>: <span className="token-number">7.76</span>,</div>
+                <div>  <span className="token-property">focus</span>: <span className="token-string">&quot;AI/ML Research &amp; Full-Stack Development&quot;</span>,</div>
+                <div>  <span className="token-property">publication</span>: <span className="token-string">&quot;TinyML-Based IDS (Presented, IEEE ICIIS 2026)&quot;</span>,</div>
                 <div>  <span className="token-property">availableFor</span>: <span className="token-punctuation">[</span><span className="token-string">&quot;Internships&quot;</span>, <span className="token-string">&quot;Research Collaborations&quot;</span><span className="token-punctuation">]</span></div>
                 <div><span className="token-punctuation">&#125;;</span></div>
               </code>
