@@ -10,10 +10,10 @@ const ProjectsSection = () => {
       icon: Briefcase,
       links: {
         live: 'https://kstco.vercel.app',
-        github: null,
+        github: null as string | null,
       },
       liveLabel: 'Development Preview',
-      note: 'Under active development.',
+      note: 'Under Active Development',
     },
     {
       title: 'ShikshaVid',
@@ -23,10 +23,10 @@ const ProjectsSection = () => {
       icon: GraduationCap,
       links: {
         live: 'https://shikshavid.vercel.app',
-        github: null,
+        github: null as string | null,
       },
       liveLabel: 'View Prototype',
-      note: 'Under active development.',
+      note: 'Under Active Development',
     },
     {
       title: 'File Compression Tool',
@@ -36,7 +36,7 @@ const ProjectsSection = () => {
       icon: FileArchive,
       links: {
         live: null,
-        github: null,
+        github: null as string | null,
       },
     },
   ];
@@ -56,14 +56,75 @@ const ProjectsSection = () => {
           {projects.map((project) => (
             <article key={project.title} className="glass-panel project-card">
               <div className="project-card__content">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1rem' }}>
-                  <div className="project-card__icon" aria-hidden="true" style={{ margin: 0, flexShrink: 0 }}>
-                    <project.icon size={26} />
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'flex-start',
+                    justifyContent: 'space-between',
+                    gap: '0.75rem',
+                    marginBottom: '1rem',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flex: '1 1 11rem', minWidth: 0 }}>
+                    <div className="project-card__icon" aria-hidden="true" style={{ margin: 0, flexShrink: 0 }}>
+                      <project.icon size={26} />
+                    </div>
+                    <div style={{ minWidth: 0 }}>
+                      <h3 style={{ margin: 0 }}>{project.title}</h3>
+                      {project.note && (
+                        <span
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.4rem',
+                            marginTop: '0.4rem',
+                            padding: '0.24rem 0.55rem',
+                            borderRadius: '999px',
+                            border: '1px solid rgba(180, 118, 25, 0.25)',
+                            background: 'rgba(180, 118, 25, 0.09)',
+                            color: '#8A5A12',
+                            fontSize: '0.72rem',
+                            fontWeight: 600,
+                            lineHeight: 1.35,
+                          }}
+                        >
+                          <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: '50%', background: 'currentColor', flexShrink: 0 }} />
+                          {project.note}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <h3 style={{ margin: 0, minWidth: 0 }}>{project.title}</h3>
+
+                  {project.links.live && (
+                    <a
+                      href={project.links.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.4rem',
+                        marginLeft: 'auto',
+                        marginTop: '0.15rem',
+                        padding: '0.42rem 0.65rem',
+                        flexShrink: 0,
+                        border: '1px solid rgba(15, 138, 99, 0.26)',
+                        borderRadius: '0.65rem',
+                        background: 'rgba(15, 138, 99, 0.06)',
+                        fontSize: '0.8rem',
+                        lineHeight: 1.3,
+                        whiteSpace: 'nowrap',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <ExternalLink size={15} aria-hidden="true" />
+                      {project.liveLabel ?? 'Live Demo'}
+                    </a>
+                  )}
                 </div>
                 <p>{project.description}</p>
-                {project.note ? <p className="project-card__note">{project.note}</p> : null}
 
                 <div className="chip-list">
                   {project.tech.map((tech) => (
@@ -73,28 +134,21 @@ const ProjectsSection = () => {
                   ))}
                 </div>
 
-                <div className="project-card__links">
-                  {project.links.github && project.links.github !== '#' ? (
-                    <a href={project.links.github} className="text-link" target="_blank" rel="noopener noreferrer">
-                      <Github size={16} aria-hidden="true" />
-                      Code
-                    </a>
-                  ) : null}
-
-                  {project.links.live ? (
-                    <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="text-link">
-                      <ExternalLink size={16} aria-hidden="true" />
-                      {project.liveLabel ?? 'Live Demo'}
-                    </a>
-                  ) : null}
-
-                  {!project.links.live && (!project.links.github || project.links.github === '#') && (
-                    <span className="project-card__link-muted">
-                      <Terminal size={16} aria-hidden="true" />
-                      Local / CLI build
-                    </span>
-                  )}
-                </div>
+                {(project.links.github || !project.links.live) && (
+                  <div className="project-card__links">
+                    {project.links.github ? (
+                      <a href={project.links.github} className="text-link" target="_blank" rel="noopener noreferrer">
+                        <Github size={16} aria-hidden="true" />
+                        Code
+                      </a>
+                    ) : (
+                      <span className="project-card__link-muted">
+                        <Terminal size={16} aria-hidden="true" />
+                        Local / CLI build
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
             </article>
           ))}
