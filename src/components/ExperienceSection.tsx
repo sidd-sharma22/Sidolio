@@ -1,30 +1,35 @@
-import { Code2, Camera, Users, Award, BookOpen, Sparkles } from 'lucide-react';
+import { Cpu, Camera, Users, Award, BookOpen, Sparkles, Circle, CheckCircle2 } from 'lucide-react';
 
 const ExperienceSection = () => {
   const experiences = [
     {
-      icon: Code2,
-      role: 'Full Stack Developer Intern',
-      organization: 'Decodelabs',
-      period: 'Remote | May 2026 – Jun 2026',
+      icon: Cpu,
+      role: 'Research Intern',
+      organization: 'ABV-IIITM Gwalior',
+      period: 'May 16 – July 25, 2026',
       description:
-        'Built StudyHub, a full-stack productivity application featuring study-session tracking and performance analytics. Developed high-throughput REST APIs using FastAPI/Python, integrated PostgreSQL end-to-end, and engineered the responsive frontend using HTML5/CSS3.',
-      highlights: ['FastAPI', 'Python', 'PostgreSQL', 'HTML5/CSS3', 'REST APIs'],
+        'Conducted research under Dr. G. Bhanu Chander on lightweight intrusion detection for resource-constrained smart city IoT devices. Developed and evaluated Dense and Undercomplete Autoencoders, using feature selection and model optimization to achieve 99.78% detection accuracy with a 39.47 KB serialized Undercomplete Autoencoder model. The resulting research paper was presented at IEEE ICIIS 2026.',
+      highlights: ['Machine Learning', 'TinyML', 'Autoencoders', 'IoT Security', 'TensorFlow/Keras', 'Python'],
     },
     {
       icon: Camera,
-      role: 'Lead',
+      role: 'Photography Lead',
       organization: 'Chitrachaya | Photography Club, IIIT Kottayam',
-      period: '2024 – Present',
+      period: 'Aug 2026 – Present',
       description:
-        'Lead creative direction for the official photography club. Led 15+ active members across 10+ major institute events, mentored 8 junior recruits, and curated visual storytelling for campus publications.',
+        'Lead the photography team and coordinate visual coverage of major institute events. Have guided 15+ active members across 10+ major events, mentored 8 junior recruits, and contributed to visual storytelling for campus publications.',
+      timeline: [
+        { role: 'Member', period: 'Oct 2024 – Sept 2025', current: false },
+        { role: 'Sub-Lead', period: 'Sept 2025 – Aug 2026', current: false },
+        { role: 'Lead', period: 'Aug 2026 – Present', current: true },
+      ],
       highlights: ['Team Leadership', 'Mentorship', 'Creative Direction', 'Event Media'],
     },
     {
       icon: Users,
       role: 'Community Volunteer',
-      organization: 'Mind Quest | IIIT Kottayam',
-      period: '2026 – Present',
+      organization: 'MindQuest | IIIT Kottayam',
+      period: 'Jan 2026 – Present',
       description:
         'Support IIIT Kottayam’s student mental health and wellness initiative through peer workshops, mindfulness sessions, and awareness drives fostering an inclusive campus community.',
       highlights: ['Peer Support', 'Community Well-Being', 'Workshop Facilitation'],
@@ -55,36 +60,80 @@ const ExperienceSection = () => {
         <header className="section-header">
           <p className="section-kicker">Experience & Leadership</p>
           <h2 id="experience-title">
-            Industry & <span className="text-gradient">Leadership</span>
+            Research & <span className="text-gradient">Leadership</span>
           </h2>
-          <p>Practical engineering roles, student leadership, and community impact.</p>
+          <p>Research experience, student leadership, and community involvement.</p>
         </header>
 
         <div className="experience-grid">
-          {experiences.map((exp) => (
-            <article key={exp.role + exp.organization} className="glass-panel experience-card">
-              <div className="experience-card__header">
-                <div className="experience-card__icon" aria-hidden="true">
-                  <exp.icon size={24} />
+          {experiences.map((exp) => {
+            const timeline = exp.timeline;
+            return (
+              <article key={exp.role + exp.organization} className="glass-panel experience-card">
+                <div className="experience-card__header">
+                  <div className="experience-card__icon" aria-hidden="true">
+                    <exp.icon size={24} />
+                  </div>
+                  <div>
+                    <h3>{exp.role}</h3>
+                    <p className="experience-card__org">{exp.organization}</p>
+                    <p className="experience-card__period">{exp.period}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3>{exp.role}</h3>
-                  <p className="experience-card__org">{exp.organization}</p>
-                  <p className="experience-card__period">{exp.period}</p>
+
+                <p>{exp.description}</p>
+
+                {timeline && (
+                  <ol
+                    aria-label="Chitrachaya role progression"
+                    style={{ listStyle: 'none', padding: 0, margin: '1rem 0' }}
+                  >
+                    {timeline.map((stage, index) => (
+                      <li
+                        key={stage.role}
+                        aria-current={stage.current ? 'step' : undefined}
+                        style={{ display: 'flex', alignItems: 'stretch', gap: '0.75rem' }}
+                      >
+                        <div
+                          aria-hidden="true"
+                          style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            flexShrink: 0,
+                            color: '#0F8A63',
+                          }}
+                        >
+                          {stage.current ? (
+                            <CheckCircle2 size={18} />
+                          ) : (
+                            <Circle size={18} />
+                          )}
+                          {index < timeline.length - 1 && (
+                            <span style={{ width: 2, flex: 1, minHeight: '1.25rem', background: 'currentColor', opacity: 0.28 }} />
+                          )}
+                        </div>
+                        <div style={{ flex: 1, minWidth: 0, paddingBottom: index < timeline.length - 1 ? '0.85rem' : 0 }}>
+                          <strong>{stage.role}</strong>
+                          <p className="experience-card__period" style={{ margin: '0.2rem 0 0' }}>
+                            {stage.period}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+
+                <div className="chip-list">
+                  {exp.highlights.map((highlight) => (
+                    <span key={highlight} className="chip chip--outlined">
+                      {highlight}
+                    </span>
+                  ))}
                 </div>
-              </div>
-
-              <p>{exp.description}</p>
-
-              <div className="chip-list">
-                {exp.highlights.map((highlight) => (
-                  <span key={highlight} className="chip chip--outlined">
-                    {highlight}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
         <div className="section-header section-header--tight">
