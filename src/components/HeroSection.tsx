@@ -46,7 +46,7 @@ const HeroSection = () => {
                 View Projects
               </a>
               <a
-                href="/Sidd_Resume_AI.pdf"
+                href="/Sidd_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="button button--secondary"
