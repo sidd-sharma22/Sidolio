@@ -1,19 +1,19 @@
-import { Code, Camera, Globe, Trophy } from 'lucide-react';
+import { BrainCircuit, Camera, Code, Trophy } from 'lucide-react';
 
 const AboutSection = () => {
   const highlights = [
     {
-      icon: Code,
+      icon: BrainCircuit,
       title: 'AI/ML Researcher',
       description: 'Former research intern at ABV-IIITM Gwalior and paper presenter at IEEE ICIIS 2026.',
     },
     {
       icon: Camera,
       title: 'Creative Lead',
-      description: 'Chitrachaya - Photography Lead at IIIT Kottayam; mentored recruits and directed coverage for 10+ major events.',
+      description: 'Chitrachaya - Photography Lead at IIIT Kottayam; leads coverage for major events.',
     },
     {
-      icon: Globe,
+      icon: Code,
       title: 'Full-Stack Development',
       description: 'Building marketplace and e-commerce platforms using modern web technologies.',
     },
@@ -24,7 +24,7 @@ const AboutSection = () => {
     },
   ];
 
-  const coreSkills = ['Python', 'C/C++', 'Java', 'TypeScript', 'SQL', 'PyTorch', 'NumPy/Pandas', 'TensorFlow/Keras', 'TinyML', 'React.js', 'Next.js', 'Node.js', 'PostgreSQL', 'MongoDB', 'FastAPI'];
+  const coreSkills = ['Python', 'C/C++', 'Java', 'TypeScript', 'SQL', 'PyTorch', 'NumPy/Pandas', 'TensorFlow/Keras', 'TinyML', 'React.js', 'PostgreSQL', 'MongoDB', 'FastAPI'];
 
   return (
     <section id="about" className="section" aria-labelledby="about-title">
@@ -42,12 +42,9 @@ const AboutSection = () => {
             <p>
               I&apos;m a third-year Computer Science and Engineering student at IIIT Kottayam, 
               with interests in machine learning research and full-stack software development. 
-              What started as curiosity has grown into a focused drive to build
-              practical, resource-efficient intelligence for real-world software systems.
             </p>
 
             <p>
-              My research background centers on applied machine learning and edge computing. 
               During my research internship at ABV-IIITM Gwalior, I developed lightweight autoencoder-
               based intrusion detection models for resource-constrained IoT devices. 
               I presented my research at the IEEE 20th International Conference on Industrial and Information Systems (ICIIS 2026).
