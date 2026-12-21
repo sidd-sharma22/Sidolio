@@ -49,7 +49,7 @@ const TechStackSection = () => {
     },
     {
       title: 'Databases & Tools',
-      items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Git/GitHub', 'Linux', 'Postman', 'Vercel'],
+      items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Git', 'GitHub', 'Linux', 'Postman'],
     },
   ];
 
