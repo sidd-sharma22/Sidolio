@@ -33,11 +33,11 @@ const TechStackSection = () => {
   const techCategories = [
     {
       title: 'Languages',
-      items: ['Python', 'C/C++', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'HTML/CSS'],
+      items: ['Python', 'C/C++', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'HTML5', 'CSS3'],
     },
     {
       title: 'AI/ML & Edge',
-      items: ['Machine Learning', 'Neural Networks', 'TensorFlow/Keras', 'scikit-learn', 'TinyML'],
+      items: ['Machine Learning', 'Neural Networks', 'TensorFlow', 'scikit-learn', 'TinyML'],
     },
     {
       title: 'Data Science',
@@ -45,11 +45,11 @@ const TechStackSection = () => {
     },
     {
       title: 'Web & Backend',
-      items: ['FastAPI', 'Django', 'REST APIs', 'React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
+      items: ['FastAPI', 'Django', 'REST APIs', 'React.js', 'Next.js', 'Tailwind CSS'],
     },
     {
       title: 'Databases & Tools',
-      items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Git', 'GitHub', 'Linux', 'Postman', 'Vercel'],
+      items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Git/GitHub', 'Linux', 'Postman', 'Vercel'],
     },
   ];
 
