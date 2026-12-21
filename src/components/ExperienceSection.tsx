@@ -60,7 +60,7 @@ const ExperienceSection = () => {
         <header className="section-header">
           <p className="section-kicker">Experience & Leadership</p>
           <h2 id="experience-title">
-            Research & <span className="text-gradient">Leadership</span>
+            Industry & <span className="text-gradient">Leadership</span>
           </h2>
           <p>Research experience, student leadership, and community involvement.</p>
         </header>
