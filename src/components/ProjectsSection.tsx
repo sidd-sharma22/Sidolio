@@ -1,35 +1,37 @@
-import { ExternalLink, Github, Briefcase, FileArchive, Terminal, Laptop } from 'lucide-react';
+import { ExternalLink, Github, Briefcase, FileArchive, Terminal, GraduationCap } from 'lucide-react';
 
 const ProjectsSection = () => {
   const projects = [
     {
-      title: 'Khatu Shyam Trading Co.',
+      title: 'KSTCO - eCommerce',
       description:
-        'A comprehensive B2B ecommerce platform for a wholesale distributor in Gwalior. Features dynamic product search, filtering, trade pricing, catalog browsing, and direct WhatsApp order inquiries.',
-      tech: ['TypeScript', 'Next.js', 'Tailwind CSS', 'PostgreSQL', 'Vercel'],
+        'A B2B e-commerce platform being developed for a sanitaryware wholesale distributor serving Gwalior and the Chambal region. It is designed to help retailers browse a searchable product catalog, filter products, access trade pricing, and place orders. The platform combines a customer-facing storefront with an administrative dashboard for product, order, and inventory management, along with authentication and online payment integration in development.',
+      tech: ['TypeScript', 'Next.js', 'Tailwind CSS', 'PostgreSQL', 'Supabase', 'Prisma', 'NextAuth', 'Cashfree'],
       icon: Briefcase,
       links: {
-        live: 'https://khatu-shyam-trading-co.vercel.app',
-        github: '#',
+        live: 'https://kstco.vercel.app',
+        github: null,
       },
-      note: 'The public deployment showcases the catalog and client-facing trade portal.',
+      liveLabel: 'Development Preview',
+      note: 'Under active development.',
     },
     {
-      title: 'StudyHub',
+      title: 'ShikshaVid',
       description:
-        'A full-stack productivity web application featuring study-session tracking and performance analytics. Built with high-throughput REST APIs and end-to-end relational data integration.',
-      tech: ['FastAPI', 'Python', 'PostgreSQL', 'HTML5/CSS3', 'REST APIs'],
-      icon: Laptop,
+        'A hyperlocal tutor marketplace designed to connect students and parents with nearby tutors. The prototype focuses on tutor discovery through location-based search and filters, detailed teacher profiles, and student reviews. It is also designed to support authentication, teacher verification, role-based access, and administrative moderation to support a trusted learning community.',
+      tech: ['Next.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'REST APIs'],
+      icon: GraduationCap,
       links: {
-        live: null,
-        github: 'https://github.com/sidd-sharma22',
+        live: 'https://shikshavid.vercel.app',
+        github: null,
       },
-      note: 'Engineered during full-stack developer internship at Decodelabs.',
+      liveLabel: 'View Prototype',
+      note: 'Under active development.',
     },
     {
       title: 'File Compression Tool',
       description:
-        'A high-performance command-line utility for lossless text compression and decompression using Huffman coding and greedy algorithms. Achieved up to 40% storage reduction on text datasets without data loss.',
+        'A C++ command-line utility for lossless text compression and decompression using Huffman coding. It builds a frequency-based Huffman tree to assign shorter binary codes to frequently occurring characters and reconstructs the original text during decompression. Demonstrated up to 40% storage reduction on tested text datasets without data loss.',
       tech: ['C++', 'DSA', 'Huffman Coding', 'Greedy Algorithms'],
       icon: FileArchive,
       links: {
@@ -47,18 +49,19 @@ const ProjectsSection = () => {
           <h2 id="projects-title">
             Featured <span className="text-gradient">Projects</span>
           </h2>
-          <p>Production web applications, full-stack systems, and algorithmic software.</p>
+          <p>Full-stack web applications, prototypes, and algorithmic software.</p>
         </header>
 
         <div className="project-grid">
           {projects.map((project) => (
             <article key={project.title} className="glass-panel project-card">
-              <div className="project-card__icon" aria-hidden="true">
-                <project.icon size={26} />
-              </div>
-
               <div className="project-card__content">
-                <h3>{project.title}</h3>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1rem' }}>
+                  <div className="project-card__icon" aria-hidden="true" style={{ margin: 0, flexShrink: 0 }}>
+                    <project.icon size={26} />
+                  </div>
+                  <h3 style={{ margin: 0, minWidth: 0 }}>{project.title}</h3>
+                </div>
                 <p>{project.description}</p>
                 {project.note ? <p className="project-card__note">{project.note}</p> : null}
 
@@ -81,7 +84,7 @@ const ProjectsSection = () => {
                   {project.links.live ? (
                     <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="text-link">
                       <ExternalLink size={16} aria-hidden="true" />
-                      Live Demo
+                      {project.liveLabel ?? 'Live Demo'}
                     </a>
                   ) : null}
 
